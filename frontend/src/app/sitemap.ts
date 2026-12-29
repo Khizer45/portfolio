@@ -3,7 +3,10 @@ import type { MetadataRoute } from "next";
 import { getCategories, getNavigation, getProjects, getPublishedArticles } from "@/lib/content";
 import { getSiteUrl } from "@/lib/site-url";
 
-export const revalidate = 300;
+// Rendered on request, from API responses that are still cached for 5 minutes and cleared by
+// the admin. With `revalidate`, Next.js 16.4 hands /sitemap.xml to Vercel as a fixed file that
+// changes only on the next deployment (https://github.com/vercel/next.js/issues/99055).
+export const dynamic = "force-dynamic";
 
 /** Public pages only. The admin dashboard (/admin) is never listed. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

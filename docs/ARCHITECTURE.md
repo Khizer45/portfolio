@@ -131,6 +131,7 @@ All tables use UUID primary keys and `created_at` / `updated_at` timestamps (exc
 | Layer | Behaviour |
 | --- | --- |
 | Public pages | ISR, `revalidate = 300` s, plus on-demand invalidation from the admin (`revalidateTag("content", { expire: 0 })` and `revalidatePath("/", "layout")`) |
+| Sitemap | Rendered on each request from the cached API responses below. Next.js 16.4 would otherwise give Vercel a fixed `sitemap.xml` that changes only on deployment ([issue](https://github.com/vercel/next.js/issues/99055)) |
 | Public API fetches | Tagged `content`, 5-minute data cache, 90-second timeout (free backends can take about a minute to wake) |
 | API responses | `Cache-Control: no-store` on every `/api/*` response, so neither a CDN nor a browser caches session-bearing data |
 | Admin pages | `Cache-Control: no-store`, `X-Robots-Tag: noindex` |
